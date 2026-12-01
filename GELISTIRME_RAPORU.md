@@ -58,7 +58,13 @@ deneyleri karşılaştırılamaz hale getirirdi.
   Bu metrikler, kontrollü karartma uygulanan COCO alt kümesinde ölçülür. LLVIP/ExDark için
   **referanssız** kalite ölçütleri (parlaklık, kontrast, entropi, gürültü tahmini) kullanılır.
 
-### 1.5 Yapılan işler
+### 1.5 Sürüm kontrolü
+- Depo: `github.com/suaslan/Kor_nokta`. Ekip düzeninde her üyenin kişisel dalı var (`elif`, `sude`).
+  Tamamlanan işler `main` dalına birleştirilir.
+- `.gitignore` ile veri setleri, model ağırlıkları (`*.pt`), YOLO çıktıları ve sonuçlar depo dışında
+  tutulur. Depoda yalnızca kod ve belgeler bulunur; deneyler kodla yeniden üretilebilir.
+
+### 1.6 Yapılan işler
 - [x] Ortam analizi ve klasör mimarisi
 - [x] `config.py`, `requirements.txt`, `PLAN.md`
 - [x] `src/enhancement.py`: 4 yöntem ve tek giriş noktası `enhance(img, method)`
