@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Model ağırlıkları ve YOLO çıktıları (büyük dosyalar)
+*.pt
+runs/
+
+# Veri setleri ve sonuçlar D:\KorNokta_work altında tutulur, depoya girmez
+data/
+results/
+*.zip
+
+# Editör / sistem
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

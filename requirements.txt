@@ -1,0 +1,12 @@
+# PyTorch CPU sürümü ayrıca kurulur (bkz. GELISTIRME_RAPORU.md, Gün 1):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+ultralytics>=8.3
+opencv-python>=4.9
+numpy
+pandas
+matplotlib
+scikit-image
+albumentations
+pycocotools
+tqdm
+streamlit
