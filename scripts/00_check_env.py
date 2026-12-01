@@ -27,4 +27,4 @@ model = YOLO(str(config.WORK_ROOT / config.DET_MODEL)) if (config.WORK_ROOT / co
 res = model.predict(ASSETS / "bus.jpg", imgsz=config.IMGSZ, device="cpu", verbose=False)[0]
 names = [res.names[int(c)] for c in res.boxes.cls]
 print(f"YOLO testi    : {len(names)} nesne bulundu -> {names}")
-print("\nORTAM HAZIR ✅")
+print("\nORTAM HAZIR")

@@ -71,4 +71,27 @@ deneyleri karşılaştırılamaz hale getirirdi.
 - [x] `scripts/00_check_env.py`: ortam doğrulama
 - [x] `scripts/01_demo_enhancement.py`: 5 varyantın görsel karşılaştırması
 - [ ] Sanal ortam kurulumu ve doğrulama çıktısı
-- [ ] LLVIP ve ExDark indirmeleri
+- [x] LLVIP indirildi ve doğrulandı (aşağıda)
+- [ ] ExDark indirmesi
+
+### 1.7 Veri setlerinin indirilmesi ve doğrulanması
+**LLVIP** (`LLVIP.zip`, 3.818 MB; resmi sayfadaki kullanım şartları kabul edilerek Google Drive'dan indirildi)
+
+| Arşivdeki klasör | Dosya | Projede kullanım |
+|---|---|---|
+| `LLVIP/visible/test/` | 3.463 | ✅ Alt küme bu havuzdan seçilecek |
+| `LLVIP/Annotations/` | 15.488 XML | ✅ Yalnızca seçilen görüntülerin etiketleri |
+| `LLVIP/visible/train/` | 12.025 | ❌ Eğitim yapılmadığından kullanılmaz |
+| `LLVIP/infrared/{train,test}` | 15.488 | ❌ Termal modalite kapsam dışı (ön rapor 4.1: öncelik görünür ışık) |
+
+- Anotasyon formatı: Pascal VOC XML, tek sınıf `person`, kutular `xmin, ymin, xmax, ymax` (piksel).
+- Görüntü boyutu: 1280×1024. Test dosya adları `190001.jpg` ile başlar; train ve test aynı XML klasörünü paylaşır.
+- Arşiv tamamen açılmaz; yalnızca seçilen alt küme çıkarılır (disk tasarrufu, seçimin izlenebilirliği).
+
+**ExDark** `imageclasslist.txt` (resmi GitHub deposundan):
+- 7.363 görüntü, 12 sınıf. Resmi bölünme: eğitim 3.000, doğrulama 1.800, **test 2.563**.
+- Test bölümündeki sınıf başına görüntü sayısı: Bicycle 252, Boat 279, Bottle 147, Bus 127, Car 238,
+  Cat 335, Chair 248, Cup 119, Dog 401, Motorbike 103, People 209, Table 105. En küçük sınıfta bile
+  103 görüntü olduğu için sınıf başına 40 görüntülük dengeli örnekleme yapılabilir.
+- Her görüntü için ışık türü (Low, Ambient, Object, Single, Weak, Strong, Screen, Window, Shadow,
+  Twilight) ve iç/dış mekân bilgisi mevcut. Bu bilgi, ışık koşuluna göre hata analizinde kullanılacak.
