@@ -1,0 +1,11 @@
+ultralytics
+opencv-python-headless
+numpy
+albumentations
+scikit-image
+scikit-learn
+pycocotools
+pandas
+matplotlib
+seaborn
+streamlit
