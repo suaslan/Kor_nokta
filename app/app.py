@@ -8,11 +8,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-USE_MOCK = True
-if USE_MOCK:
-    from app import mock_backend as backend
-else:
-    from app import backend
+from app.ayar import backend
 
 st.set_page_config(page_title="Kör Nokta", layout="wide")
 st.title("Kör Nokta")
@@ -53,8 +49,11 @@ with st.sidebar:
 # --- Görüntüyü oku (BGR) ---
 img = None
 if yuklenen is not None:
-    veri = np.frombuffer(yuklenen.read(), np.uint8)
+    veri = np.frombuffer(yuklenen.getvalue(), np.uint8)
     img = cv2.imdecode(veri, cv2.IMREAD_COLOR)
+    if img is None:
+        st.error("Bu dosya görüntü olarak okunamadı. Başka bir JPG/PNG dene.")
+        st.stop()
 elif ornek is not None:
     img = cv2.imread(str(ornek))
 
