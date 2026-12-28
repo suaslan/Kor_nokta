@@ -16,6 +16,19 @@ st.set_page_config(page_title="Kör Nokta", layout="wide")
 st.title("Kör Nokta")
 
 RENKLER = [(255, 0, 255), (0, 200, 255), (255, 160, 0), (0, 220, 120), (60, 60, 255), (255, 255, 0)]
+MAKS_KENAR = 1920   # bundan büyük görüntüler bu boyuta küçültülür (hız için)
+
+
+def kucult(goruntu):
+    """En uzun kenarı MAKS_KENAR'a indirir. (görüntü, küçültüldü_mü) döndürür."""
+    h, w = goruntu.shape[:2]
+    en_buyuk = max(h, w)
+    if en_buyuk <= MAKS_KENAR:
+        return goruntu, False
+    olcek = MAKS_KENAR / en_buyuk
+    yeni = cv2.resize(goruntu, (max(1, round(w * olcek)), max(1, round(h * olcek))),
+                      interpolation=cv2.INTER_AREA)
+    return yeni, True
 
 
 def oku(dosya):
@@ -78,25 +91,39 @@ with st.sidebar:
                          format_func=lambda p: "—" if p is None else p.name)
 
 # --- Görüntüyü oku (BGR) ---
-img = None
-if yuklenen is not None:
-    img = oku(yuklenen)
-    if img is None:
-        st.error("Bu dosya görüntü olarak okunamadı. Başka bir JPG/PNG dene.")
-        st.stop()
-elif ornek is not None:
-    img = cv2.imread(str(ornek))
+img, kucultuldu, ilk_boyut = None, False, None
+with st.spinner("Görüntü okunuyor..."):
+    if yuklenen is not None:
+        img = oku(yuklenen)
+        if img is None:
+            st.error("Bu dosya görüntü olarak okunamadı. Başka bir JPG/PNG dene.")
+            st.stop()
+    elif ornek is not None:
+        img = cv2.imread(str(ornek))
+    if img is not None:
+        ilk_boyut = img.shape[:2]
+        img, kucultuldu = kucult(img)
 
 if img is None:
     st.info("Soldan bir fotoğraf yükle veya örnek seç.")
     st.stop()
 
+if kucultuldu:
+    st.caption(f"Görüntü {ilk_boyut[1]}×{ilk_boyut[0]} pikseldi, hız için "
+               f"{img.shape[1]}×{img.shape[0]} piksele küçültüldü.")
+
 # --- İyileştirme ---
 if mod == "Manuel" and not yontemler:
     st.info("Manuel modda soldan en az bir yöntem seç.")
 
+
+@st.cache_data(show_spinner="Görüntü iyileştiriliyor...")
+def iyilestir(goruntu, mod_kodu, yontemler, params):
+    return backend.enhance(goruntu, mode=mod_kodu, methods=list(yontemler), params=params)
+
+
 mod_kodu = "auto" if mod == "Otomatik" else "manual"
-islenmis, notlar = backend.enhance(img, mode=mod_kodu, methods=yontemler, params=params)
+islenmis, notlar = iyilestir(img, mod_kodu, tuple(yontemler), params)
 
 # --- Yan yana gösterim ---
 sol, sag = st.columns(2)
@@ -183,6 +210,7 @@ if gorev == "Segmentasyon" and ref_yuklenen is not None:
     if ref is None:
         st.error("Referans dosyası görüntü olarak okunamadı.")
     else:
+        ref, _ = kucult(ref)
         q_once, q_sonra = backend.quality(ref, img), backend.quality(ref, islenmis)
         if q_once is None or q_sonra is None:
             st.info("Referans görüntünün boyutu fotoğrafla aynı olmalı. PSNR ve SSIM hesaplanamadı.")
