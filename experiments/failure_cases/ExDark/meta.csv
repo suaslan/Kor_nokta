@@ -1,0 +1,13 @@
+sira,image,yontem,f1_once,f1_sonra,aciklama
+0,2015_06228.png,auto,1.0,0.0,"Parlaklık 9, kontrast 24. auto sonrası 2 nesne kaçırıldı: bulunan 2/2 → 0/2."
+1,2015_06241.jpg,auto,1.0,0.0,"Parlaklık 26, kontrast 46. auto sonrası 2 nesne kaçırıldı: bulunan 2/2 → 0/2."
+2,2015_06652.jpeg,auto,1.0,0.0,"Parlaklık 28, kontrast 47. auto sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+3,2015_03505.jpg,gamma,1.0,0.0,"Parlaklık 15, kontrast 15. gamma sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+4,2015_03501.jpg,gamma,1.0,0.0,"Parlaklık 12, kontrast 30. gamma sonrası 1 nesne kaçırıldı, 2 yanlış tespit eklendi: bulunan 1/1 → 0/1."
+5,2015_02931.jpg,auto,1.0,0.0,"Parlaklık 16, kontrast 37. auto sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+6,2015_02401.png,auto,1.0,0.0,"Parlaklık 24, kontrast 51. auto sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+7,2015_03570.jpg,gamma,1.0,0.0,"Parlaklık 9, kontrast 15. gamma sonrası 1 nesne kaçırıldı, 1 yanlış tespit eklendi: bulunan 1/1 → 0/1."
+8,2015_02981.jpg,auto,1.0,0.0,"Parlaklık 16, kontrast 21. auto sonrası 1 nesne kaçırıldı, 2 yanlış tespit eklendi: bulunan 1/1 → 0/1."
+9,2015_04207.jpg,auto,1.0,0.0,"Parlaklık 23, kontrast 63. auto sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+10,2015_02362.jpg,auto,1.0,0.0,"Parlaklık 6, kontrast 32. auto sonrası 1 nesne kaçırıldı, 1 yanlış tespit eklendi: bulunan 1/1 → 0/1."
+11,2015_04194.jpg,auto,1.0,0.0,"Parlaklık 14, kontrast 39. auto sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."

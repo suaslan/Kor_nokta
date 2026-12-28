@@ -1,0 +1,13 @@
+sira,image,yontem,f1_once,f1_sonra,aciklama
+0,230451.jpg,auto,1.0,0.0,"Parlaklık 16, kontrast 17. auto sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+1,260164.jpg,auto,1.0,0.0,"Parlaklık 20, kontrast 30. auto sonrası 2 nesne kaçırıldı, 1 yanlış tespit eklendi: bulunan 2/2 → 0/2."
+2,240300.jpg,gamma,1.0,0.0,"Parlaklık 12, kontrast 14. gamma sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+3,240006.jpg,auto,1.0,0.0,"Parlaklık 13, kontrast 15. auto sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+4,240123.jpg,gamma,1.0,0.0,"Parlaklık 16, kontrast 23. gamma sonrası 1 nesne kaçırıldı, 1 yanlış tespit eklendi: bulunan 1/1 → 0/1."
+5,190491.jpg,gamma,1.0,0.0,"Parlaklık 65, kontrast 54. gamma sonrası 1 nesne kaçırıldı, 2 yanlış tespit eklendi: bulunan 1/1 → 0/1."
+6,240477.jpg,clahe,1.0,0.0,"Parlaklık 26, kontrast 46. clahe sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+7,240363.jpg,gamma,1.0,0.0,"Parlaklık 21, kontrast 30. gamma sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+8,200223.jpg,auto,1.0,0.0,"Parlaklık 26, kontrast 25. auto sonrası 1 nesne kaçırıldı, 2 yanlış tespit eklendi: bulunan 1/1 → 0/1."
+9,210426.jpg,gamma,1.0,0.0,"Parlaklık 35, kontrast 24. gamma sonrası 1 nesne kaçırıldı: bulunan 1/1 → 0/1."
+10,220250.jpg,clahe,1.0,0.0,"Parlaklık 65, kontrast 44. clahe sonrası 1 nesne kaçırıldı, 1 yanlış tespit eklendi: bulunan 1/1 → 0/1."
+11,200058.jpg,clahe,1.0,0.0,"Parlaklık 25, kontrast 25. clahe sonrası 1 nesne kaçırıldı, 1 yanlış tespit eklendi: bulunan 1/1 → 0/1."
