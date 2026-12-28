@@ -1,12 +1,17 @@
 """GERÇEK backend: arayüzün çağırdığı TEK dosya (Elif Su).
 
 Fonksiyon imzaları mock_backend.py ile birebir aynıdır ve değiştirilmez.
-Hazır olanlar: analyze, enhance, quality. Diğerleri 3. ve 5. günde yazılacak.
+Hazır olanlar: list_models, analyze, enhance, detect, segment, quality, load_results.
+failure_cases 5. günde yazılacak.
+Model ağırlıkları: models/weights/ (M1.pt, M2.pt, M3.pt, M4.pt). Sonuç tabloları: experiments/results/.
 """
 import json
+from functools import lru_cache
 from pathlib import Path
 
+import cv2
 import numpy as np
+import pandas as pd
 from skimage.metrics import peak_signal_noise_ratio, structural_similarity
 
 from kornokta.enhance.features import measure
@@ -21,8 +26,41 @@ ISIM = {"denoise": "Gürültü azaltma", "gamma": "Gamma düzeltme", "clahe": "C
 OLCU = {"denoise": "gurultu", "gamma": "parlaklik", "clahe": "kontrast"}   # her adımın etkilediği ölçü
 
 
+WEIGHTS = ROOT / "models" / "weights"
+RESULTS = ROOT / "experiments" / "results"
+
+# Arayüzde görünen ad -> ağırlık dosyası (hazır modeller Ultralytics tarafından otomatik indirilir)
+DET_MODELS = {"Hazır YOLOv8s": "yolov8s.pt", "LLVIP eğitimli": WEIGHTS / "M1.pt",
+              "ExDark eğitimli": WEIGHTS / "M2.pt", "LLVIP-AUTO eğitimli": WEIGHTS / "M4.pt"}
+SEG_MODELS = {"Hazır YOLOv8n-seg": "yolov8n-seg.pt", "Karanlık COCO eğitimli": WEIGHTS / "M3.pt"}
+# Deney tablolarındaki model adları -> arayüz adları
+CSV_ADI = {"Hazir YOLOv8s": "Hazır YOLOv8s", "M1 (LLVIP)": "LLVIP eğitimli", "M2 (ExDark)": "ExDark eğitimli",
+           "M4 (LLVIP-AUTO)": "LLVIP-AUTO eğitimli", "Hazir YOLOv8n-seg": "Hazır YOLOv8n-seg",
+           "M3 (karanlik COCO)": "Karanlık COCO eğitimli"}
+
+
+def _var(w):
+    return isinstance(w, str) or Path(w).exists()
+
+
 def list_models() -> dict:
-    raise NotImplementedError
+    """Sadece ağırlık dosyası bulunan modelleri listeler."""
+    return {"detection": [k for k, w in DET_MODELS.items() if _var(w)],
+            "segmentation": [k for k, w in SEG_MODELS.items() if _var(w)]}
+
+
+@lru_cache(maxsize=6)
+def _model(model_name):
+    from ultralytics import YOLO          # ağır kütüphane, sadece gerekince yüklenir
+    w = DET_MODELS.get(model_name) or SEG_MODELS.get(model_name)
+    if w is None or not _var(w):
+        raise ValueError(f"Model bulunamadı: {model_name}")
+    return YOLO(str(w))
+
+
+def _renk(c):
+    rng = np.random.default_rng(int(c) * 7 + 3)
+    return tuple(int(x) for x in rng.integers(60, 256, 3))
 
 
 def analyze(img) -> dict:
@@ -71,12 +109,60 @@ def enhance(img, mode: str = "auto", methods=None, params=None):
     return out, notes
 
 
+def _tahmin(img, model_name, conf):
+    r = _model(model_name).predict(img, conf=conf, verbose=False)[0]
+    objs = []
+    for i, (b, c, p) in enumerate(zip(r.boxes.xyxy.cpu().numpy(), r.boxes.cls.cpu().numpy().astype(int),
+                                      r.boxes.conf.cpu().numpy())):
+        objs.append({"sinif": r.names[c], "guven": round(float(p), 2),
+                     "kutu": [int(v) for v in b], "_c": c, "_i": i})
+    return r, objs
+
+
+def _ciz(vis, objs):
+    for o in objs:
+        x1, y1, x2, y2 = o["kutu"]
+        col = _renk(o["_c"])
+        cv2.rectangle(vis, (x1, y1), (x2, y2), col, 2)
+        cv2.putText(vis, f"{o['sinif']} {o['guven']:.2f}", (x1, max(y1 - 5, 12)),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, col, 1, cv2.LINE_AA)
+
+
+def _ozet(objs):
+    if not objs:
+        return "Nesne bulunamadı"
+    sayim = pd.Series([o["sinif"] for o in objs]).value_counts()
+    liste = ", ".join(f"{n} {k}" for k, n in sayim.items())
+    return f"{len(objs)} nesne bulundu ({liste}), ortalama güven {np.mean([o['guven'] for o in objs]):.2f}"
+
+
+def _temizle(objs):
+    for o in objs:
+        o.pop("_c", None); o.pop("_i", None)
+    return objs
+
+
 def detect(img, model_name: str, conf: float = 0.25) -> dict:
-    raise NotImplementedError
+    _, objs = _tahmin(img, model_name, conf)
+    vis = img.copy()
+    _ciz(vis, objs)
+    return {"gorsel": vis, "nesneler": _temizle(objs), "ozet": _ozet(objs)}
 
 
 def segment(img, model_name: str, conf: float = 0.25) -> dict:
-    raise NotImplementedError
+    r, objs = _tahmin(img, model_name, conf)
+    h, w = img.shape[:2]
+    overlay = img.copy()
+    polys = r.masks.xy if r.masks is not None else []
+    for o in objs:
+        m = np.zeros((h, w), np.uint8)
+        if o["_i"] < len(polys) and len(polys[o["_i"]]) >= 3:
+            cv2.fillPoly(m, [polys[o["_i"]].astype(np.int32)], 1)
+        mask = m.astype(bool)
+        o["maske"] = mask
+        overlay[mask] = (0.5 * overlay[mask] + 0.5 * np.array(_renk(o["_c"]))).astype(np.uint8)
+    _ciz(overlay, objs)
+    return {"gorsel": overlay, "nesneler": _temizle(objs), "ozet": _ozet(objs)}
 
 
 def quality(reference, img):
@@ -90,8 +176,23 @@ def quality(reference, img):
     return {"psnr": round(float(psnr), 2), "ssim": round(float(ssim), 3)}
 
 
+def _oku(*adlar):
+    parcalar = [pd.read_csv(RESULTS / a) for a in adlar if (RESULTS / a).exists()]
+    if not parcalar:
+        return pd.DataFrame()
+    df = pd.concat(parcalar, ignore_index=True)
+    if "model" in df:
+        df["model"] = df["model"].replace(CSV_ADI)
+    return df
+
+
 def load_results() -> dict:
-    raise NotImplementedError
+    """Deney tablolarını okur. Dosyası olmayan tablo boş DataFrame döner."""
+    return {"detection": _oku("detection_results_llvip.csv", "detection_results_exdark.csv",
+                              "detection_results_m4.csv"),
+            "segmentation": _oku("segmentation_results.csv"),
+            "per_image": _oku("auto_decisions_llvip.csv", "auto_decisions_exdark.csv"),
+            "correlation": _oku("correlation.csv")}
 
 
 def failure_cases(dataset: str, k: int = 12) -> list:
