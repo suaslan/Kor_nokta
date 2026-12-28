@@ -1,0 +1,10 @@
+# Streamlit Cloud'un kurduğu kısa liste (yalnızca arayüz için, Python 3.12).
+# Deneyler ve eğitim için kökteki requirements.txt kullanılır.
+# opencv-python yerine headless sürüm: sunucuda ekran kütüphanesi (libGL) yok.
+streamlit==1.69.0
+ultralytics-opencv-headless==8.4.265
+opencv-python-headless==5.1.0.95
+scikit-image==0.26.0
+PyWavelets==1.10.0
+numpy==2.6.0
+pandas==3.1.2
