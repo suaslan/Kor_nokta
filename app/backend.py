@@ -1,8 +1,7 @@
 """GERÇEK backend: arayüzün çağırdığı TEK dosya (Elif Su).
 
 Fonksiyon imzaları mock_backend.py ile birebir aynıdır ve değiştirilmez.
-Hazır olanlar: list_models, analyze, enhance, detect, segment, quality, load_results.
-failure_cases 5. günde yazılacak.
+Tüm fonksiyonlar gerçek.
 Model ağırlıkları: models/weights/ (M1.pt, M2.pt, M3.pt, M4.pt). Sonuç tabloları: experiments/results/.
 """
 import json
@@ -191,9 +190,27 @@ def load_results() -> dict:
     return {"detection": _oku("detection_results_llvip.csv", "detection_results_exdark.csv",
                               "detection_results_m4.csv"),
             "segmentation": _oku("segmentation_results.csv"),
-            "per_image": _oku("auto_decisions_llvip.csv", "auto_decisions_exdark.csv"),
+            "per_image": _oku("per_image.csv"),
+            "auto_decisions": _oku("auto_decisions_llvip.csv", "auto_decisions_exdark.csv"),
+            "calibration": _oku("auto_calibration.csv"),
             "correlation": _oku("correlation.csv")}
 
 
+FAILURES = ROOT / "experiments" / "failure_cases"
+
+
 def failure_cases(dataset: str, k: int = 12) -> list:
-    raise NotImplementedError
+    """İyileştirmenin tespiti en çok bozduğu örnekler (analiz notebook'u üretir).
+    dataset: 'LLVIP' veya 'ExDark'. Klasör yoksa boş liste döner."""
+    d = FAILURES / dataset
+    if not (d / "meta.csv").exists():
+        return []
+    out = []
+    for r in pd.read_csv(d / "meta.csv").head(k).itertuples():
+        once = cv2.imread(str(d / f"{r.sira:02d}_orijinal.jpg"))
+        sonra = cv2.imread(str(d / f"{r.sira:02d}_iyilestirilmis.jpg"))
+        if once is None or sonra is None:
+            continue
+        out.append({"orijinal": once, "iyilestirilmis": sonra, "yontem": r.yontem,
+                    "f1_once": float(r.f1_once), "f1_sonra": float(r.f1_sonra), "aciklama": r.aciklama})
+    return out
