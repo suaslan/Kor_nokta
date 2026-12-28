@@ -1,0 +1,13 @@
+dataset,model,version,mAP50,mAP50_95,n_images
+ExDark,Hazir YOLOv8s,orijinal,0.64,0.351,996
+ExDark,Hazir YOLOv8s,gamma,0.639,0.351,996
+ExDark,Hazir YOLOv8s,clahe,0.645,0.353,996
+ExDark,Hazir YOLOv8s,denoise,0.591,0.319,996
+ExDark,Hazir YOLOv8s,combo,0.602,0.325,996
+ExDark,Hazir YOLOv8s,auto,0.592,0.324,996
+ExDark,M2 (ExDark),orijinal,0.745,0.48,996
+ExDark,M2 (ExDark),gamma,0.702,0.446,996
+ExDark,M2 (ExDark),clahe,0.715,0.456,996
+ExDark,M2 (ExDark),denoise,0.708,0.444,996
+ExDark,M2 (ExDark),combo,0.689,0.424,996
+ExDark,M2 (ExDark),auto,0.639,0.406,996

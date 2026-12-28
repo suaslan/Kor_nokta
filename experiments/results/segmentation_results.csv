@@ -1,0 +1,37 @@
+level,model,version,box_mAP50_95,mask_mAP50_95,mask_iou,boundary_f1,psnr,ssim
+hafif,Hazir YOLOv8n-seg,orijinal,0.345,0.3,0.363,0.319,14.283,0.696
+hafif,Hazir YOLOv8n-seg,gamma,0.345,0.302,0.368,0.325,23.619,0.849
+hafif,Hazir YOLOv8n-seg,clahe,0.333,0.289,0.352,0.311,18.254,0.748
+hafif,Hazir YOLOv8n-seg,denoise,0.322,0.278,0.35,0.305,14.157,0.638
+hafif,Hazir YOLOv8n-seg,combo,0.319,0.277,0.347,0.303,18.181,0.79
+hafif,Hazir YOLOv8n-seg,auto,0.339,0.296,0.361,0.317,19.286,0.758
+hafif,M3 (karanlik COCO),orijinal,0.314,0.272,0.357,0.31,14.283,0.696
+hafif,M3 (karanlik COCO),gamma,0.312,0.269,0.346,0.301,23.619,0.849
+hafif,M3 (karanlik COCO),clahe,0.299,0.26,0.345,0.299,18.254,0.748
+hafif,M3 (karanlik COCO),denoise,0.272,0.235,0.321,0.28,14.157,0.638
+hafif,M3 (karanlik COCO),combo,0.267,0.232,0.322,0.278,18.181,0.79
+hafif,M3 (karanlik COCO),auto,0.308,0.266,0.346,0.3,19.286,0.758
+orta,Hazir YOLOv8n-seg,orijinal,0.289,0.25,0.303,0.261,10.663,0.397
+orta,Hazir YOLOv8n-seg,gamma,0.289,0.25,0.299,0.258,15.595,0.581
+orta,Hazir YOLOv8n-seg,clahe,0.276,0.24,0.285,0.246,14.145,0.532
+orta,Hazir YOLOv8n-seg,denoise,0.282,0.242,0.292,0.251,10.615,0.424
+orta,Hazir YOLOv8n-seg,combo,0.272,0.233,0.29,0.248,13.889,0.634
+orta,Hazir YOLOv8n-seg,auto,0.268,0.233,0.282,0.242,16.694,0.547
+orta,M3 (karanlik COCO),orijinal,0.281,0.242,0.307,0.259,10.663,0.397
+orta,M3 (karanlik COCO),gamma,0.279,0.239,0.298,0.253,15.595,0.581
+orta,M3 (karanlik COCO),clahe,0.267,0.228,0.288,0.246,14.145,0.532
+orta,M3 (karanlik COCO),denoise,0.261,0.224,0.301,0.254,10.615,0.424
+orta,M3 (karanlik COCO),combo,0.249,0.214,0.278,0.237,13.889,0.634
+orta,M3 (karanlik COCO),auto,0.261,0.226,0.271,0.233,16.694,0.547
+agir,Hazir YOLOv8n-seg,orijinal,0.07,0.06,0.063,0.05,8.1,0.11
+agir,Hazir YOLOv8n-seg,gamma,0.1,0.085,0.107,0.087,10.555,0.193
+agir,Hazir YOLOv8n-seg,clahe,0.087,0.075,0.087,0.07,10.146,0.202
+agir,Hazir YOLOv8n-seg,denoise,0.061,0.053,0.061,0.05,8.074,0.127
+agir,Hazir YOLOv8n-seg,combo,0.079,0.067,0.09,0.073,10.072,0.219
+agir,Hazir YOLOv8n-seg,auto,0.091,0.079,0.1,0.078,12.862,0.271
+agir,M3 (karanlik COCO),orijinal,0.117,0.101,0.127,0.094,8.1,0.11
+agir,M3 (karanlik COCO),gamma,0.143,0.122,0.157,0.125,10.555,0.193
+agir,M3 (karanlik COCO),clahe,0.126,0.106,0.138,0.105,10.146,0.202
+agir,M3 (karanlik COCO),denoise,0.115,0.098,0.126,0.096,8.074,0.127
+agir,M3 (karanlik COCO),combo,0.122,0.103,0.132,0.102,10.072,0.219
+agir,M3 (karanlik COCO),auto,0.121,0.104,0.137,0.108,12.862,0.271
