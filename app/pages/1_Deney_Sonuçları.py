@@ -23,14 +23,12 @@ def sonuclari_yukle():
 
 
 def renk(v):
-    """Artış yeşil, düşüş kırmızı."""
     if pd.isna(v) or v == 0:
         return ""
     return "color: #2e9e5b" if v > 0 else "color: #d64545"
 
 
 def sirala_ve_fark(d, metrik):
-    """Her modelde, orijinal sürüme göre farkı hesapla ve sürümleri sırala."""
     d = d.copy()
     ref = d[d["version"] == "orijinal"].set_index("model")[metrik]
     d["Δ " + metrik] = d[metrik] - d["model"].map(ref)
@@ -47,7 +45,7 @@ def tablo(d, fark_sutunlari, atla=()):
 
 
 def grafik(d, metrik):
-    st.bar_chart(d.pivot(index="version", columns="model", values=metrik).reindex(SURUMLER))
+    st.bar_chart(d.pivot(index="version", columns="model", values=metrik).reindex(SURUMLER), stack=False)
 
 
 sonuc = sonuclari_yukle()
@@ -59,7 +57,6 @@ if det.empty and seg.empty:
 sek_tespit, sek_seg, sek_egitim, sek_auto = st.tabs(
     ["Tespit", "Segmentasyon", "Eğitim etkisi", "AUTO"])
 
-# --- Tespit ---
 with sek_tespit:
     veri_seti = st.selectbox("Veri seti", sorted(det["dataset"].unique()))
     d = sirala_ve_fark(det[det["dataset"] == veri_seti], "mAP50")
@@ -67,7 +64,6 @@ with sek_tespit:
     st.caption("Δ mAP50: aynı modelin orijinal görüntüdeki mAP50 değerine göre fark.")
     grafik(d, "mAP50")
 
-# --- Segmentasyon ---
 with sek_seg:
     seviye = st.selectbox("Karartma seviyesi", ["hafif", "orta", "agir"])
     s = sirala_ve_fark(seg[seg["level"] == seviye], "mask_mAP50_95")
@@ -75,11 +71,10 @@ with sek_seg:
     st.caption("PSNR ve SSIM, iyileştirilmiş görüntünün temiz görüntüye benzerliğini gösterir.")
     grafik(s, "mask_mAP50_95")
 
-# --- Eğitim etkisi ---
 with sek_egitim:
     st.write("Eğitimli model, hazır modele göre ne kadar kazanıyor? "
              "Orijinal satırı eğitimin tek başına etkisini gösterir.")
-    e = det.copy()
+    e = det[det["model"] != "LLVIP-AUTO eğitimli"].copy()
     e["tur"] = e["model"].str.startswith("Hazır").map({True: "Hazır", False: "Eğitimli"})
     t = e.pivot_table(index=["dataset", "version"], columns="tur", values="mAP50").reset_index()
     t.columns.name = None
@@ -88,17 +83,21 @@ with sek_egitim:
     t = t.sort_values(["dataset", "_s"]).drop(columns="_s")
     tablo(t, ["Eğitim kazancı"])
 
-# --- AUTO ---
 with sek_auto:
     st.write("AUTO sürümü, en iyi sabit yöntemle ve orijinalle karşılaştırılıyor.")
     sabit = ["gamma", "clahe", "denoise", "combo"]
     satirlar = []
     for (ds, m), g in det.groupby(["dataset", "model"]):
         g = g.set_index("version")["mAP50"]
+        if not set(sabit) <= set(g.index):
+            continue
         en_iyi = g[sabit].idxmax()
         satirlar.append({"dataset": ds, "model": m, "orijinal": g["orijinal"],
                          "AUTO": g["auto"], "en iyi sabit": en_iyi,
                          "en iyi sabit mAP50": g[en_iyi],
                          "AUTO − en iyi sabit": g["auto"] - g[en_iyi],
                          "AUTO − orijinal": g["auto"] - g["orijinal"]})
-    tablo(pd.DataFrame(satirlar), ["AUTO − en iyi sabit", "AUTO − orijinal"])
+    if satirlar:
+        tablo(pd.DataFrame(satirlar), ["AUTO − en iyi sabit", "AUTO − orijinal"])
+    else:
+        st.info("AUTO karşılaştırması için tüm sabit sürümleri olan model bulunamadı.")
