@@ -45,7 +45,8 @@ def tablo(d, fark_sutunlari, atla=()):
 
 
 def grafik(d, metrik):
-    st.bar_chart(d.pivot(index="version", columns="model", values=metrik).reindex(SURUMLER), stack=False)
+    st.bar_chart(d.pivot(index="version", columns="model", values=metrik).reindex(SURUMLER),
+                 stack=False, sort=False)
 
 
 sonuc = sonuclari_yukle()
