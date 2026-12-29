@@ -1,6 +1,6 @@
 # MOD: "mock" = hepsi sahte | "hibrit" = gerçek enhance/analyze/quality, kalanı sahte
 #      "gercek" = hepsi gerçek (Elif Su tüm fonksiyonları bitirince)
-MOD = "hibrit"
+MOD = "gercek"
 
 from types import SimpleNamespace
 from app import mock_backend as _mock
